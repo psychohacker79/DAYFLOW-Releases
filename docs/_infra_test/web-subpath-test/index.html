@@ -2,11 +2,45 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="manifest" href="./test-manifest.webmanifest" />
     <title>DAYFLOW-Releases Subpath Test</title>
   </head>
   <body>
-    <p>TEMPORARY SUBPATH TEST</p>
+    <h1>TEMPORARY SUBPATH & SW SCOPE TEST</h1>
+    <pre id="probe-output">Running...</pre>
     <script src="./relative-asset.js"></script>
+    <script>
+      (async function () {
+        const out = {
+          locationHref: location.href,
+          locationPathname: location.pathname,
+          relativeAssetLoaded: window.__DAYFLOW_INFRA_RELATIVE_ASSET__ === true,
+          manifestHref: null,
+          swSupported: "serviceWorker" in navigator,
+          swScope: null,
+          swScriptUrl: null,
+          swError: null
+        };
+        const link = document.querySelector('link[rel="manifest"]');
+        const scopeUrl = link ? new URL("./", new URL(link.getAttribute("href"), document.baseURI).href) : new URL("./", document.baseURI);
+        out.manifestHref = link ? new URL(link.getAttribute("href"), document.baseURI).href : null;
+        out.resolvedScopePathname = scopeUrl.pathname;
+        if ("serviceWorker" in navigator) {
+          try {
+            const reg = await navigator.serviceWorker.register(new URL("test-sw.js", scopeUrl).href, {
+              scope: scopeUrl.pathname
+            });
+            out.swScope = reg.scope;
+            out.swScriptUrl = (reg.installing || reg.waiting || reg.active || {}).scriptURL || null;
+            await reg.unregister();
+            out.unregisteredAfterProbe = true;
+          } catch (err) {
+            out.swError = String(err && err.message ? err.message : err);
+          }
+        }
+        document.getElementById("probe-output").textContent = JSON.stringify(out, null, 2);
+      })();
+    </script>
   </body>
 </html>
