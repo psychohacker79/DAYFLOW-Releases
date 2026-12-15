@@ -1,0 +1,7 @@
+{
+  "id": "./",
+  "name": "DAYFLOW Infra Test",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone"
+}
