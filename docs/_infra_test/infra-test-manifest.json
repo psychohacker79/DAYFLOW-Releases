@@ -1,9 +1,0 @@
-{
-  "_infraTestOnly": true,
-  "label": "TEMPORARY INFRASTRUCTURE TEST ONLY — NOT A PRODUCTION MANIFEST",
-  "trailingSpaceCheck": "preserve-utf8-and-lf   ",
-  "notes": [
-    "Line 1: alpha",
-    "Line 2: beta"
-  ]
-}
