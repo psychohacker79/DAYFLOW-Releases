@@ -70,12 +70,12 @@
       <section class="hero">
         <div class="container hero-grid">
           <div>
-            <span class="df-pill pill-success">Universal Web &amp; PWA 0.1.0 Live</span>
+            <span class="df-pill pill-success">Universal Web &amp; PWA 0.1.0 &middot; Primary Platform</span>
             <h1 class="hero-title">Local-first daily planning, habits, and deep focus.</h1>
             <p class="hero-sub">
-              DAYFLOW brings together a daily dashboard, calendar planner, habit consistency tracker, persistent focus
-              timer, and study analytics in one quiet, adaptive Liquid Glass workspace—running directly on your device
-              without accounts or cloud lock-in.
+              The Universal Web &amp; PWA is DAYFLOW 2.0's primary product across Windows browsers, iPad, iPhone,
+              Android, and desktop browsers—delivering a daily dashboard, calendar planner, habit consistency tracker,
+              persistent focus timer, and study analytics directly on your device without accounts or cloud lock-in.
             </p>
             <div class="hero-actions">
               <a class="btn btn-primary" href="./web/">Launch DAYFLOW Web / PWA →</a>
@@ -244,11 +244,12 @@
               <div>
                 <div class="card-head-row">
                   <h3 class="card-title">Universal Web &amp; PWA</h3>
-                  <span class="df-pill pill-success">Available Now</span>
+                  <span class="df-pill pill-success">Primary &middot; Available Now</span>
                 </div>
                 <p class="card-copy card-copy-gap">
-                  Runs directly in Chrome, Edge, Firefox, or Safari on Windows, macOS, Linux, iPadOS, iOS, and Android.
-                  Installs as a standalone offline-capable app with local IndexedDB storage.
+                  DAYFLOW 2.0's primary platform. Runs directly in Chrome, Edge, Firefox, or Safari on Windows, macOS,
+                  Linux, iPadOS, iOS, and Android, and installs as an offline-capable app backed by device-local
+                  IndexedDB storage.
                 </p>
                 <div class="dl-meta">
                   <div>
@@ -279,30 +280,30 @@
             <article class="df-card download-card">
               <div>
                 <div class="card-head-row">
-                  <h3 class="card-title">Windows Desktop Installer</h3>
-                  <span class="df-pill pill-warn">Pending Signed Release</span>
+                  <h3 class="card-title">Windows Desktop (Electron)</h3>
+                  <span class="df-pill pill-neutral">Frozen / Retained Legacy</span>
                 </div>
                 <p class="card-copy card-copy-gap">
-                  The native Electron + SQLite Windows NSIS installer (<span class="mono">DAYFLOW Setup &lt;version&gt;.exe</span>)
-                  has not been publicly signed or published yet. Public downloads will appear only after offline
-                  Ed25519 key provisioning and SHA-256 verification are complete.
+                  Windows Electron is a frozen / retained legacy platform. Existing Windows desktop users may continue
+                  using their existing installation unchanged, while no new Windows installer or production updater
+                  release is currently planned and Windows signing provisioning is deferred.
                 </p>
                 <div class="dl-meta">
                   <div>
-                    <span class="dl-label">Public Release Status</span>
-                    <span class="dl-value">Not yet published (0 releases)</span>
+                    <span class="dl-label">Platform Status</span>
+                    <span class="dl-value">Frozen (0 public installers)</span>
                   </div>
                   <div>
-                    <span class="dl-label">Target Architecture</span>
-                    <span class="dl-value">Windows 10 / 11 (x64)</span>
+                    <span class="dl-label">Storage Engine</span>
+                    <span class="dl-value">Local SQLite (isolated)</span>
                   </div>
                   <div>
-                    <span class="dl-label">Planned Artifact</span>
-                    <span class="dl-value mono">DAYFLOW Setup &lt;ver&gt;.exe</span>
+                    <span class="dl-label">Signing &amp; Updater</span>
+                    <span class="dl-value">Deferred</span>
                   </div>
                   <div>
-                    <span class="dl-label">Verification</span>
-                    <span class="dl-value">Ed25519 + SHA-256 (planned)</span>
+                    <span class="dl-label">Recommended Windows Path</span>
+                    <span class="dl-value">Universal Web / PWA</span>
                   </div>
                 </div>
               </div>
@@ -323,11 +324,11 @@
           </div>
 
           <div id="requirements" class="note-box">
-            <strong>System Requirements &amp; macOS/Linux Guidance:</strong> Desktop Chrome, Edge, Firefox, and Safari on
-            macOS and Linux run DAYFLOW directly via the <a class="inline-link" href="./web/">Universal Web / PWA</a>
-            with local IndexedDB persistence and zero installation friction. Windows desktop builds (once officially
-            published) require Windows 10 or 11 (64-bit <span class="mono">x64</span>) and install per-user without
-            administrator privileges.
+            <strong>System Requirements &amp; Cross-Device Guidance:</strong> Desktop Chrome, Edge, Firefox, and Safari on
+            Windows, macOS, and Linux, plus Safari on iPad/iPhone and Chrome on Android run the primary
+            <a class="inline-link" href="./web/">Universal Web / PWA</a> with on-device IndexedDB persistence. Existing
+            Windows desktop SQLite installations remain usable as a frozen legacy platform and do not auto-sync with
+            browser IndexedDB.
           </div>
         </div>
       </section>
@@ -433,16 +434,16 @@
             <article class="df-card feature-card">
               <div class="card-head-row">
                 <h3 class="card-title">Signed Release Manifest Endpoints</h3>
-                <span class="df-pill pill-neutral">Pending Key Provisioning</span>
+                <span class="df-pill pill-neutral">Deferred (Windows Frozen)</span>
               </div>
               <p class="card-copy card-copy-gap">
-                Once offline Ed25519 keys are provisioned, verified clients will discover signed desktop updates from
-                these static HTTPS endpoints:
+                Windows signing-key provisioning and desktop updater releases are deferred while Windows Electron is
+                frozen. Planned static HTTPS endpoints remain unprovisioned:
               </p>
               <div class="code-box mono">
-                <div>latest-manifest.json &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(pending publication)</div>
-                <div>latest-manifest.json.sig &nbsp;&nbsp;(pending detached Ed25519 sig)</div>
-                <div>versions/&lt;ver&gt;/manifest.json (planned immutable snapshot)</div>
+                <div>latest-manifest.json &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(deferred / frozen)</div>
+                <div>latest-manifest.json.sig &nbsp;&nbsp;(deferred Ed25519 sig)</div>
+                <div>versions/&lt;ver&gt;/manifest.json (deferred snapshot)</div>
               </div>
               <p class="card-copy card-copy-top">
                 See
@@ -475,26 +476,26 @@
             <article class="df-card feature-card">
               <h3 class="card-title">On-Device Browser Storage</h3>
               <p class="card-copy">
-                The Universal Web &amp; PWA stores plans, tasks, notes, habits, and study sessions inside local browser
-                <span class="mono">IndexedDB</span> (<span class="mono">dayflow_local_db</span>) and operates cleanly
-                without internet access once cached.
+                The primary Universal Web &amp; PWA stores plans, tasks, notes, habits, and study sessions inside local
+                browser <span class="mono">IndexedDB</span> (<span class="mono">dayflow_local_db</span>). Storage is
+                device- and browser-specific and runs offline once cached.
               </p>
             </article>
 
             <article class="df-card feature-card">
-              <h3 class="card-title">Local Desktop SQLite</h3>
+              <h3 class="card-title">Retained Desktop SQLite</h3>
               <p class="card-copy">
-                Windows desktop editions run an isolated local server bound exclusively to
-                <span class="mono">127.0.0.1</span>, storing encrypted local account credentials and SQLite records in
-                <span class="mono">%LOCALAPPDATA%\DAYFLOW</span>.
+                Existing frozen Windows desktop installations store data locally in
+                <span class="mono">%LOCALAPPDATA%\DAYFLOW</span> via <span class="mono">SQLite</span> on
+                <span class="mono">127.0.0.1</span> and do not automatically synchronize with browser IndexedDB.
               </p>
             </article>
 
             <article class="df-card feature-card">
-              <h3 class="card-title">Zero Tracking or Cloud Sync</h3>
+              <h3 class="card-title">Zero Cloud Sync &middot; Portable JSON</h3>
               <p class="card-copy">
-                No telemetry beacons, external fonts, advertising scripts, or hosted user databases exist. Backups are
-                explicit, user-initiated version-1 JSON files.
+                No telemetry beacons, external fonts, or hosted cloud sync exist. Transfer records between Windows
+                SQLite and browser IndexedDB anytime via manual version-1 JSON Backup &amp; Restore.
               </p>
             </article>
           </div>
@@ -532,13 +533,13 @@
             <article class="df-card feature-card">
               <h3 class="card-title">Support &amp; Security Disclosure Status</h3>
               <p class="card-copy card-copy-gap">
-                Production Ed25519 signing keys and a dedicated security disclosure inbox have not been provisioned yet
-                because zero public desktop installers have been released.
+                Windows signing and desktop installer releases are deferred while Windows Electron is frozen, and zero
+                public desktop installers or signing keys have been published.
               </p>
               <ul class="checklist">
                 <li>Use <a class="inline-link" href="./web/">DAYFLOW Web / PWA</a> directly for immediate cross-platform usage.</li>
-                <li>Track upcoming release artifacts and announcements on <a class="inline-link" href="https://github.com/psychohacker79/DAYFLOW-Releases" target="_blank" rel="noopener noreferrer">psychohacker79/DAYFLOW-Releases</a>.</li>
-                <li>Once an official public release is published, a dedicated vulnerability reporting channel and key fingerprints will be listed in <span class="mono">SECURITY.md</span>.</li>
+                <li>Track public documentation and web releases on <a class="inline-link" href="https://github.com/psychohacker79/DAYFLOW-Releases" target="_blank" rel="noopener noreferrer">psychohacker79/DAYFLOW-Releases</a>.</li>
+                <li>Cryptographic signing policy remains documented in <span class="mono">SECURITY.md</span> if desktop releases are ever resumed later.</li>
               </ul>
             </article>
           </div>
