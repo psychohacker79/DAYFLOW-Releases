@@ -16,26 +16,19 @@
     <link rel="icon" href="./icon-192x192.png" sizes="192x192" type="image/png" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.workers.dev https://accounts.google.com https://oauth2.googleapis.com https://psychohacker79.github.io; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://accounts.google.com;"
+    />
+    <meta
       name="description"
       content="Local-first personal productivity workspace for daily plans, calendar, tasks, habits, and study sessions."
     />
     <title>DAYFLOW — Personal Productivity Workspace</title>
-    <script>
-      (function () {
-        try {
-          var t = localStorage.getItem("dayflow-theme");
-          if (t === "dark") {
-            document.documentElement.classList.add("dark");
-          } else if (t === "light") {
-            document.documentElement.classList.remove("dark");
-          }
-        } catch (e) {}
-      })();
-    </script>
-    <script>(function(){var r="full";try{var p=null;try{p=window.localStorage.getItem("dayflow-performance-mode");}catch(e){}if(p==="full"||p==="balanced"||p==="lite"){r=p;}else{var m,c;try{var dm=navigator.deviceMemory;if(typeof dm==="number"&&isFinite(dm)&&dm>0)m=dm;}catch(e){}try{var hc=navigator.hardwareConcurrency;if(typeof hc==="number"&&isFinite(hc)&&hc>0)c=hc;}catch(e){}if(m!==undefined&&m<=2)r="lite";else if((m!==undefined&&m<=4&&c!==undefined&&c<=4)||(c!==undefined&&c<=2))r="balanced";else r="full";}}catch(e){r="full";}try{document.documentElement.dataset.perfProfile=r;}catch(e){}})();</script>
-    <script type="module" crossorigin src="./assets/index--6snekLI.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DWOes3_J.css">
-      <meta name="dayflow-build-id" content="0.1.0-3e6f9f23ca1e" />
+    <script src="./boot-init.js"></script>
+    <script type="module" crossorigin src="./assets/index-BW0zIPAq.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Do-OxGXU.css">
+      <meta name="dayflow-version" content="0.1.0" />
+      <meta name="dayflow-build-id" content="0.1.0-1ef33980a984" />
   </head>
   <body class="min-h-full flex flex-col">
     <div id="root" class="min-h-full flex-1 flex flex-col"></div>

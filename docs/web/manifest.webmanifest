@@ -2,6 +2,7 @@
   "id": "./",
   "name": "DAYFLOW — Personal Productivity Workspace",
   "short_name": "DAYFLOW",
+  "version": "0.1.0",
   "description": "Local-first, offline-capable productivity workspace for daily plans, tasks, habits, and study tracking.",
   "start_url": "./",
   "scope": "./",

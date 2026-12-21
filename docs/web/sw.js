@@ -1,18 +1,19 @@
-const BUILD_ID = "0.1.0-3e6f9f23ca1e";
+const BUILD_ID = "0.1.0-1ef33980a984";
 const PRECACHE_PATHS = [
   "./",
   "./apple-touch-icon.png",
-  "./assets/CalendarView-Dp8EVKIy.js",
-  "./assets/DailyPlanner-BSooFNHj.js",
-  "./assets/HabitsView-Cs6VLFp0.js",
-  "./assets/ProgressView-v5O2GnKi.js",
-  "./assets/SettingsView-DNimj-ak.js",
-  "./assets/TaskModal-DP_GXSvL.js",
-  "./assets/calendar-Bi8njUHC.js",
-  "./assets/index--6snekLI.js",
-  "./assets/index-DWOes3_J.css",
-  "./assets/pencil-C3cHVguo.js",
-  "./assets/trash-AepS-ZnM.js",
+  "./assets/CalendarView-CgjIrjKD.js",
+  "./assets/DailyPlanner-bssu03Wv.js",
+  "./assets/HabitsView-CZSb7aS9.js",
+  "./assets/ProgressView-Cthv9iVT.js",
+  "./assets/SettingsView-ByDj02-L.js",
+  "./assets/TaskModal-Bwd3aqu3.js",
+  "./assets/calendar-DyaZF0Tr.js",
+  "./assets/index-BW0zIPAq.js",
+  "./assets/index-Do-OxGXU.css",
+  "./assets/pencil-BDMmDtnm.js",
+  "./assets/trash-D--bs6Y-.js",
+  "./boot-init.js",
   "./icon-192x192.png",
   "./icon-512x512.png",
   "./icon-maskable-512x512.png",
@@ -162,6 +163,11 @@ self.addEventListener("activate", (event) => {
 self.addEventListener("message", (event) => {
   const data = event.data;
   if (!data || typeof data.type !== "string") return;
+
+  if (data.type === "GET_SW_VERSION_INFO" && event.ports && event.ports[0]) {
+    event.ports[0].postMessage({ buildId: BUILD_ID });
+    return;
+  }
 
   if (data.type === "SKIP_WAITING") {
     event.waitUntil(self.skipWaiting());
