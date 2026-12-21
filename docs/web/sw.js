@@ -1,18 +1,17 @@
-const BUILD_ID = "0.1.0-1ef33980a984";
+const BUILD_ID = "0.1.0-2c6686a8a949";
 const PRECACHE_PATHS = [
   "./",
   "./apple-touch-icon.png",
-  "./assets/CalendarView-CgjIrjKD.js",
-  "./assets/DailyPlanner-bssu03Wv.js",
-  "./assets/HabitsView-CZSb7aS9.js",
-  "./assets/ProgressView-Cthv9iVT.js",
-  "./assets/SettingsView-ByDj02-L.js",
-  "./assets/TaskModal-Bwd3aqu3.js",
-  "./assets/calendar-DyaZF0Tr.js",
-  "./assets/index-BW0zIPAq.js",
-  "./assets/index-Do-OxGXU.css",
-  "./assets/pencil-BDMmDtnm.js",
-  "./assets/trash-D--bs6Y-.js",
+  "./assets/CalendarView-DKPXG22X.js",
+  "./assets/DailyPlanner-Ca5NGri4.js",
+  "./assets/HabitsView-DdtpWVUi.js",
+  "./assets/ProgressView-flatcpzL.js",
+  "./assets/SettingsView-D5f3cQYT.js",
+  "./assets/TaskModal-CcwQeADD.js",
+  "./assets/calendar-Bqnau4L2.js",
+  "./assets/index-BiB6v4nW.js",
+  "./assets/index-FJw5CHJE.css",
+  "./assets/pencil-DInLRpOP.js",
   "./boot-init.js",
   "./icon-192x192.png",
   "./icon-512x512.png",
@@ -177,6 +176,39 @@ self.addEventListener("message", (event) => {
   if (data.type === "CLIENT_READY") {
     event.waitUntil(cleanupObsoleteCachesSafe());
   }
+});
+
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  const action = event.action || "open";
+
+  event.waitUntil(
+    (async () => {
+      const windowClients = await self.clients.matchAll({
+        type: "window",
+        includeUncontrolled: true,
+      });
+
+      if (action === "pause") {
+        for (const client of windowClients) {
+          client.postMessage({ type: "TASK_TIMER_PAUSE" });
+        }
+        return;
+      }
+
+      if (windowClients.length > 0) {
+        const client = windowClients[0];
+        if ("focus" in client) {
+          await client.focus();
+          return;
+        }
+      }
+
+      if (self.clients.openWindow) {
+        await self.clients.openWindow(getScopeUrl().href);
+      }
+    })()
+  );
 });
 
 self.addEventListener("fetch", (event) => {
