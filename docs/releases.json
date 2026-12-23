@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "productName": "DAYFLOW",
+  "currentVersion": "2.0.0",
+  "releases": [
+    {
+      "version": "2.0.0",
+      "buildId": "2.0.0-c6d85203f4df",
+      "releaseDate": "2026-12-24",
+      "releaseType": "MAJOR",
+      "channel": "stable",
+      "status": "Current Web Release",
+      "published": true,
+      "platforms": ["Universal Web / PWA"],
+      "summary": "Final stable DAYFLOW 2.0 release featuring seamless automatic cloud synchronization, safer data & backup validation, task timers, delete confirmations, performance optimizations, solid opaque UI, and the temporary black-and-white Winter Theme.",
+      "newFeatures": [
+        "Optional Google OAuth cloud synchronization with automatic foreground polling, field-level auto-merge, and non-destructive conflict resolution",
+        "Per-task Start/Pause/Resume/Stop timers with invested-time tracking and automatic stop/save when completing a task",
+        "Temporary monochrome black-and-white Winter Theme (available through February 28, 2027) with subtle full-screen crystal snow and card snow caps",
+        "One-time DAYFLOW 2.0 What's New popup (dayflow-2.0-final) and lightweight React ErrorBoundary recovery screen"
+      ],
+      "improvements": [
+        "Lazy-loaded AccountLinkingModal and coalesced SyncCoordinator snapshot reads for faster startup and fewer concurrent IndexedDB reads",
+        "Solid opaque Light, Dark, and Winter surfaces with Tailwind v4 explicit .dark class binding independent of OS theme",
+        "Expanded mobile/PWA metadata (mobile-web-app-capable) and improved floating timer clearance above the bottom navigation dock"
+      ],
+      "bugFixes": [
+        "Unified confirmation dialogs for Task, Habit, and Study Session deletions",
+        "Idempotent Worker delete acknowledgements and stale-pull tombstone non-resurrection guards across all synchronized entities",
+        "Strict pre-restore backup validation rejecting impossible calendar dates, duplicate planDate entries, malformed tasks/habits, and out-of-range study durations"
+      ],
+      "knownIssues": [
+        "Physical iPadOS Safari, iPhone Safari, and Android Chrome testing remains a manual post-release verification step",
+        "iOS and iPadOS Safari may clear inactive site storage; periodic JSON backups via Settings -> Data & Backup are recommended",
+        "Windows Electron desktop platform is frozen; signed desktop release manifests and installers remain deferred"
+      ]
+    },
+    {
+      "version": "0.1.0",
+      "buildId": "0.1.0-3e6f9f23ca1e",
+      "releaseDate": "2026-12-16",
+      "releaseType": "Initial",
+      "channel": "stable",
+      "status": "Previous Web Release",
+      "published": true,
+      "platforms": ["Universal Web / PWA"],
+      "summary": "Public Universal Web & PWA release hosted on GitHub Pages with offline IndexedDB storage and cross-browser responsive support.",
+      "newFeatures": [
+        "Universal Web & PWA workspace backed by on-device IndexedDB (dayflow_local_db)",
+        "Offline-capable subpath Service Worker with multi-tab cache preservation and safe pending-write flush",
+        "Apple-inspired Liquid Glass neutral light & dark design system with adaptive performance profiles (Automatic, Full, Balanced, Lite)",
+        "Portable version-1 JSON Backup & Restore across browser and legacy Windows workspaces"
+      ],
+      "improvements": [
+        "Floating glass bottom dock across tablet/iPad and mobile viewports (<1280px) with desktop sidebar preserved",
+        "Focus Timer rendering isolation, view memoization, and batched IndexedDB operations",
+        "Touch-safe 16px form inputs and dark-mode native browser control styling"
+      ],
+      "bugFixes": [
+        "Cross-browser fixes for modal Ctrl/Cmd+Enter submission, tablet/mobile header truncation, and persisted theme/notes hydration"
+      ],
+      "knownIssues": [
+        "Physical iPadOS Safari, iPhone Safari, and Android Chrome testing remains outstanding beyond desktop Chromium/Edge validation",
+        "iOS and iPadOS Safari may clear inactive site storage; periodic JSON backups via Settings -> Data & Backup are recommended",
+        "Windows Electron desktop platform is frozen; signed desktop release manifests and installers remain deferred"
+      ]
+    }
+  ]
+}
