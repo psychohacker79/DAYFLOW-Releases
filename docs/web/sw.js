@@ -1,4 +1,4 @@
-const BUILD_ID = "0.1.0-252932dddeb1";
+const BUILD_ID = "0.1.0-b60b596f697e";
 const PRECACHE_PATHS = [
   "./",
   "./apple-touch-icon.png",
